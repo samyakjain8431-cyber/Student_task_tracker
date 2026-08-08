@@ -1,0 +1,356 @@
+/*
+ * FRONTEND STYLES (App.css)
+ * 
+ * This stylesheet defines the complete design system for our application.
+ * It uses standard CSS variables, custom font sizes, gradients, transition effects,
+ * and media queries to create a high-aesthetic, responsive dark mode interface.
+ */
+
+/* Define global custom CSS properties (variables) */
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Modern HSL Color Palette */
+  --bg-gradient: linear-gradient(135deg, #0f0c1b 0%, #15102a 50%, #0a0813 100%);
+  --card-bg: rgba(22, 17, 45, 0.65);
+  --card-border: rgba(255, 255, 255, 0.08);
+  
+  --primary: #8a63f2;
+  --primary-hover: #4831866;
+  --primary-glow: rgba(138, 99, 242, 0.35);
+  
+  --danger: #ff5577;
+  --danger-hover: #ff7799;
+  --danger-glow: rgba(255, 85, 119, 0.3);
+  
+  --text-main: #f1ecff;
+  --text-muted: #a39cb5;
+  --text-inverse: #ffffff;
+  
+  --input-bg: rgba(10, 8, 20, 0.5);
+  --input-focus: rgba(138, 99, 242, 0.15);
+  
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Reset baseline layout and styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+/* Base application container */
+.app-container {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header Component */
+.app-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(to right, #ffffff, #c0b3fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 8px;
+}
+
+.app-header .subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+/* Dynamic Counter Box */
+.counter-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(138, 99, 242, 0.12);
+  border: 1px solid rgba(138, 99, 242, 0.25);
+  padding: 8px 18px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  margin: 0 auto;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.counter-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-hover);
+}
+
+.counter-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: var(--primary);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* Main card wrapper (Glassmorphism layout) */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Add Task Form & Inputs */
+.add-task-form {
+  display: flex;
+  gap: 12px;
+}
+
+.task-input {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  font-family: inherit;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.task-input::placeholder {
+  color: #635f79;
+}
+
+.task-input:focus {
+  border-color: var(--primary);
+  background: rgba(10, 8, 20, 0.7);
+  box-shadow: 0 0 0 4px var(--input-focus);
+}
+
+/* Action Buttons */
+.add-button {
+  background: var(--primary);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 12px;
+  padding: 0 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.add-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(138, 99, 242, 0.45);
+}
+
+.add-button:active {
+  transform: translateY(1px);
+}
+
+/* Task List Styles */
+.list-wrapper {
+  margin-top: 4px;
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 14px 18px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: slideIn 0.3s ease-out;
+}
+
+.task-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.09);
+  transform: translateX(4px);
+}
+
+.task-text {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-main);
+  word-break: break-word;
+  padding-right: 15px;
+}
+
+.delete-button {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid rgba(255, 85, 119, 0.2);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.delete-button:hover {
+  background: var(--danger);
+  color: var(--text-inverse);
+  border-color: var(--danger);
+  box-shadow: 0 0 12px var(--danger-glow);
+}
+
+.delete-button:active {
+  transform: scale(0.95);
+}
+
+/* Loading & Empty states */
+.loading-spinner {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 30px 0;
+  font-style: italic;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 36px 0;
+  color: var(--text-muted);
+}
+
+.empty-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 12px;
+  animation: bounce 2s infinite;
+}
+
+.empty-message p {
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+/* Error Display alert */
+.error-alert {
+  background: rgba(255, 85, 119, 0.1);
+  border: 1px solid rgba(255, 85, 119, 0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-icon {
+  font-size: 1.1rem;
+}
+
+.alert-text {
+  font-size: 0.9rem;
+  color: #ff88a0;
+  font-weight: 500;
+}
+
+/* Footer layout */
+.footer {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.footer p {
+  font-size: 0.8rem;
+  color: #635f79;
+  letter-spacing: 0.03em;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* --- RESPONSIVE ADAPTATIONS --- */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+  
+  .app-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  
+  .add-task-form {
+    flex-direction: column;
+  }
+  
+  .add-button {
+    padding: 14px;
+    width: 100%;
+  }
+}
