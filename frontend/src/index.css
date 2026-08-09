@@ -1,4 +1,14 @@
 /*
- * index.css is kept clean and blank to prevent conflict with our design system in App.css.
- * All styling is centralized in App.css for easy learning and readability.
+ * index.css is kept lean to avoid conflicts with our design system in App.css.
+ * All component styling lives in App.css for easy learning and readability.
  */
+
+/* Set the default page background so there is no white "flash" before
+   the theme variables from App.css are applied. */
+:root {
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}

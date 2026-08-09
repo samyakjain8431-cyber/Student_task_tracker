@@ -111,9 +111,11 @@ app.post('/tasks', (req, res) => {
 
   // Create a new task object.
   // We use Date.now().toString() to generate a simple unique ID for this task.
+  // "completed" tracks whether the task has been checked off (defaults to false).
   const newTask = {
     id: Date.now().toString(),
-    title: title.trim()
+    title: title.trim(),
+    completed: false
   };
 
   // Add the new task to our list
@@ -124,6 +126,39 @@ app.post('/tasks', (req, res) => {
 
   // Return the newly created task (and HTTP status 201 Created) to the client
   res.status(201).json(newTask);
+});
+
+/**
+ * PATCH /tasks/:id
+ * Updates an existing task. Used by the frontend to toggle a task's "completed" state
+ * when the user clicks the checkbox.
+ */
+app.patch('/tasks/:id', (req, res) => {
+  // Get the ID of the task to update from the URL parameters
+  const taskId = req.params.id;
+
+  // Extract the fields we want to update from the request body
+  const { completed } = req.body;
+
+  // Get the current list of tasks
+  const tasks = readTasksFromFile();
+
+  // Find the task by its ID
+  const task = tasks.find((t) => t.id === taskId);
+  if (!task) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+
+  // Only update the completed flag if it was actually sent (and is a boolean)
+  if (typeof completed === 'boolean') {
+    task.completed = completed;
+  }
+
+  // Save the modified list back to tasks.json
+  writeTasksToFile(tasks);
+
+  // Return the updated task to the client
+  res.json(task);
 });
 
 /**
